@@ -9,7 +9,7 @@ pipeline {
     environment {
         IMAGE_NAME = '2-ia/2_ia'
         IMAGE_TAG = 'latest'
-        PATH+DOCKER = 'C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin'
+        DOCKER_CLI = 'C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
     }
 
     stages {
@@ -27,7 +27,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                bat 'docker build -t %IMAGE_NAME%:%IMAGE_TAG% .'
+                bat '"%DOCKER_CLI%" build -t %IMAGE_NAME%:%IMAGE_TAG% .'
             }
         }
 
@@ -36,14 +36,14 @@ pipeline {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub-credentials', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_TOKEN')]) {
                     bat '''
 @echo off
-echo %DOCKER_TOKEN% | docker login -u %DOCKER_USER% --password-stdin
+echo %DOCKER_TOKEN% | "%DOCKER_CLI%" login -u %DOCKER_USER% --password-stdin
 if errorlevel 1 exit /b 1
-docker push %IMAGE_NAME%:%IMAGE_TAG%
+"%DOCKER_CLI%" push %IMAGE_NAME%:%IMAGE_TAG%
 if errorlevel 1 (
-    docker logout
+    "%DOCKER_CLI%" logout
     exit /b 1
 )
-docker logout
+"%DOCKER_CLI%" logout
 '''
                 }
             }
