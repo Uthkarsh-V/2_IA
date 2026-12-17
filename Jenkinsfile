@@ -9,6 +9,7 @@ pipeline {
     environment {
         IMAGE_NAME = '2-ia/2_ia'
         IMAGE_TAG = 'latest'
+        PATH+DOCKER = 'C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin'
     }
 
     stages {
